@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>092 BURGERS | Delivery</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--orange:#ff7a00;--cream:#fff7ef;--muted:#b8b0a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #303030;position:sticky;top:0;background:#101010ed;z-index:5}
+.logo{font-weight:1000;letter-spacing:1px;font-size:25px}.logo span{color:var(--orange)}
+.cartbtn,.primary{background:var(--orange);color:#17100a;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer}
+.hero{padding:62px 5%;min-height:330px;display:flex;align-items:center;background:linear-gradient(90deg,#101010 8%,#101010db 48%,#10101035),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:0 0 14px;max-width:650px}.hero h1 span{color:var(--orange)}.hero p{color:#e2d9d0;max-width:480px;line-height:1.5}.tag{color:var(--orange);font-weight:800;letter-spacing:2px}
+main{padding:34px 5%;max-width:1300px;margin:auto}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}.sectionhead h2{font-size:30px;margin:0 0 8px}.sectionhead p{color:var(--muted);margin:0 0 22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}.filter{background:#242424;color:var(--cream);border:1px solid #393939;border-radius:99px;padding:9px 14px;cursor:pointer}.filter.active{background:var(--orange);color:#17100a;border-color:var(--orange);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{background:var(--panel);border:1px solid #303030;border-radius:17px;overflow:hidden}.card img{width:100%;height:165px;object-fit:cover;background:#292929}.cardbody{padding:15px}.card h3{margin:0 0 7px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.4;min-height:40px}.price{color:var(--orange);font-size:19px;font-weight:900;margin:13px 0}.add{width:100%;border:1px solid var(--orange);background:transparent;color:var(--orange);border-radius:10px;padding:11px;font-weight:800;cursor:pointer}.add:hover{background:var(--orange);color:#17100a}
+.note{margin:25px 0;padding:15px;border:1px solid #4b321f;border-radius:12px;color:#d9c9b9;background:#21180f}.combo-section{margin:28px 0}.combo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.combo-card{background:linear-gradient(145deg,#24170e,#1b1b1b);border:1px solid #8a4a16;border-radius:17px;padding:18px}.combo-tag{display:inline-block;background:var(--orange);color:#17100a;font-weight:900;font-size:11px;padding:6px 9px;border-radius:99px;margin-bottom:10px}.combo-card h3{margin:0 0 8px;font-size:21px}.combo-card p{color:var(--muted);font-size:14px;line-height:1.5;margin:7px 0}.combo-price{font-size:25px;font-weight:1000;color:var(--orange);margin:14px 0}.combo-card .add{background:var(--orange);color:#17100a}.combo-card .add:hover{filter:brightness(1.1)}.combo-modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:16px}.combo-modal.open{display:flex}.combo-dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1b1b1b;border:1px solid #8a4a16;border-radius:16px;padding:20px}.combo-dialog h2{margin:0 0 8px}.combo-dialog p{color:var(--muted);line-height:1.45}.burger-choice{display:block;margin:12px 0;color:var(--cream);font-weight:700}.burger-choice select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:9px;background:#292929;color:white;border:1px solid #555;font-size:16px}.combo-actions{display:flex;gap:10px;margin-top:18px}.combo-actions button{flex:1;padding:12px;border-radius:9px;font-weight:800;cursor:pointer}.combo-cancel{background:#333;color:white;border:1px solid #555}.combo-confirm{background:var(--orange);color:#17100a;border:0}
+footer{padding:28px 5%;border-top:1px solid #303030;text-align:center;color:var(--muted)}footer strong{color:var(--orange)}
+.drawer{display:none;position:fixed;inset:0;background:#0009;z-index:10;justify-content:flex-end}.drawer.open{display:flex}.cart{background:#171717;width:min(440px,100%);height:100%;padding:22px;overflow:auto;border-left:1px solid #444}.carttop{display:flex;justify-content:space-between;align-items:center}.close{background:none;color:white;border:0;font-size:27px;cursor:pointer}.cartitem{padding:13px 0;border-bottom:1px solid #383838}.cartitem small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;gap:10px;align-items:center;margin-top:9px}.qty button{background:#333;color:white;border:0;border-radius:7px;padding:5px 10px;cursor:pointer}.total{font-size:22px;font-weight:900;margin:20px 0}.field{width:100%;padding:12px;border-radius:9px;border:1px solid #444;background:#222;color:white;margin:6px 0 12px}.checkout{width:100%;padding:14px;border:0;border-radius:10px;background:var(--orange);font-weight:900;cursor:pointer}.hint{font-size:12px;color:var(--muted);line-height:1.4}
+@media(max-width:600px){header{padding:14px 4%}.logo{font-size:21px}.hero{padding:48px 5%;min-height:300px}.hero h1{font-size:45px}main{padding:28px 4%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:120px}.cardbody{padding:11px}.card h3{font-size:16px}.card p{font-size:12px}.price{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="logo">092 <span>BURGERS</span></div><button class="cartbtn" onclick="openCart()">🛒 <span id="cartCount">0</span> itens</button></header>
+<section class="hero"><div><div class="tag">DELIVERY • FEITO NA HORA</div><h1>MATOU A FOME?<br><span>CHAMA A 092.</span></h1><p>Hambúrguer artesanal e tradicional, do nosso jeito: sabor de verdade e aquele capricho em cada pedido.</p><button class="primary" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">VER CARDÁPIO</button></div></section>
+<main id="cardapio">
+<div class="sectionhead"><div><h2>Nosso cardápio</h2><p>Escolha seus favoritos e monte seu pedido.</p></div></div>
+<div class="note"><strong>🚚 Entregamos em toda Manaus!</strong><br>Taxa fixa de entrega: <strong>R$ 10,00</strong> para qualquer região da cidade.</div>
+<section class="combo-section">
+<div class="sectionhead"><div><h2>🔥 Combos de inauguração</h2><p>Ofertas especiais: somente no primeiro pedido por pessoa.</p></div></div>
+<div class="combo-grid">
+<article class="combo-card"><span class="combo-tag">OFERTA DE INAUGURAÇÃO</span><h3>Combo 1</h3><p>🍔 4 hambúrgueres à escolha do cliente<br>🍟 1 porção de batata G<br>🥣 1 barca de açaí P</p><div class="combo-price">R$ 35,90</div><button class="add" onclick="openComboPicker(1)">ESCOLHER HAMBÚRGUERES</button></article>
+<article class="combo-card"><span class="combo-tag">OFERTA DE INAUGURAÇÃO</span><h3>Combo 2</h3><p>🍔 6 hambúrgueres à escolha do cliente<br>🍟 1 porção de batata G<br>🥣 1 barca de açaí G</p><div class="combo-price">R$ 55,90</div><button class="add" onclick="openComboPicker(2)">ESCOLHER HAMBÚRGUERES</button></article>
+</div>
+<div class="note"><strong>Condição da oferta:</strong> cada pessoa pode aproveitar um combo promocional somente no primeiro pedido.</div>
+</section>
+<div class="filters">
+<button class="filter active" onclick="filterMenu('Todos',this)">Todos</button>
+<button class="filter" onclick="filterMenu('Artesanais',this)">Artesanais</button>
+<button class="filter" onclick="filterMenu('Tradicionais',this)">Tradicionais</button>
+<button class="filter" onclick="filterMenu('Acompanhamentos',this)">Acompanhamentos</button>
+<button class="filter" onclick="filterMenu('Bebidas',this)">Bebidas</button>
+</div>
+<div class="grid" id="products"></div>
+<div class="note"><strong>Personalize seu lanche:</strong> peça adicionais como cheddar, bacon, queijo, carne extra e molhos especiais. Os preços e itens desta versão são uma sugestão inicial e devem ser confirmados pela hamburgueria.</div>
+</main>
+<footer><strong>092 BURGERS</strong><br>Delivery • Manaus – AM<br><span class="hint">Pedidos realizados diretamente pelo site.</span></footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="cart"><div class="carttop"><h2>Seu pedido</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cartitem"><strong>Taxa de entrega</strong><small>Valor fixo para toda Manaus</small><strong style="float:right">R$ 10,00</strong></div><div class="total" id="total">Total: R$ 10,00</div><label for="customer">Seu nome</label><input id="customer" class="field" placeholder="Como podemos te chamar?"><label for="address">Endereço de entrega</label><textarea id="address" class="field" rows="3" placeholder="Rua, número, bairro e referência"></textarea><label for="payment">Forma de pagamento</label><select id="payment" class="field"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select><button class="checkout" onclick="checkout()">FINALIZAR PEDIDO</button><p class="hint">O pagamento Pix será disponibilizado após a configuração segura da integração.</p></div></div>
+<div class="combo-modal" id="comboModal" onclick="if(event.target===this)closeComboPicker()">
+ <div class="combo-dialog">
+  <h2 id="comboPickerTitle">Escolha seus hambúrgueres</h2>
+  <p id="comboPickerDescription">Selecione cada hambúrguer do seu combo.</p>
+  <div id="comboChoices"></div>
+  <div class="combo-actions">
+   <button class="combo-cancel" type="button" onclick="closeComboPicker()">CANCELAR</button>
+   <button class="combo-confirm" type="button" onclick="confirmCombo()">ADICIONAR COMBO</button>
+  </div>
+ </div>
+</div>
+<script>
+const products=[
+{name:'092 Clássico',cat:'Artesanais',desc:'Pão brioche, carne, cheddar e molho especial.',price:19.90,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80'},
+{name:'092 Duplo',cat:'Artesanais',desc:'Dois hambúrgueres, cheddar duplo e molho da casa.',price:26.90,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80'},
+{name:'092 Bacon',cat:'Artesanais',desc:'Carne bovina, cheddar, bacon crocante e molho especial.',price:25.90,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80'},
+{name:'092 Insano',cat:'Artesanais',desc:'Três carnes, cheddar e molho especial.',price:32.90,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80'},
+{name:'Tradicional Salada',cat:'Tradicionais',desc:'Pão, carne, queijo, alface, tomate e maionese.',price:16.90,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80'},
+{name:'Tradicional Queijo',cat:'Tradicionais',desc:'Pão macio, hambúrguer e queijo derretido.',price:14.90,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80'},
+{name:'Batata frita',cat:'Acompanhamentos',desc:'Porção tradicional e crocante.',price:12,img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80'},
+{name:'Coca-Cola lata',cat:'Bebidas',desc:'Coca-Cola lata.',price:5,img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=700&q=80'},
+{name:'Coca-Cola 1 litro',cat:'Bebidas',desc:'Coca-Cola garrafa de 1 litro.',price:8,img:'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=700&q=80'},
+{name:'Coca-Cola 2 litros',cat:'Bebidas',desc:'Coca-Cola garrafa de 2 litros.',price:10,img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=700&q=80'}
+];
+const comboOptions = products.filter(p => p.cat === 'Artesanais' || p.cat === 'Tradicionais');
+const comboPrices = {1:35.90, 2:55.90};
+let cart=[];
+let activeComboNumber = null;
+function openComboPicker(number){
+ activeComboNumber = number;
+ const count = number===1 ? 4 : 6;
+ document.getElementById('comboPickerTitle').textContent = `Combo ${number} — escolha os hambúrgueres`;
+ document.getElementById('comboPickerDescription').textContent = `Selecione ${count} hambúrgueres. Você pode repetir suas opções.`;
+ const options = comboOptions.map(p=>`<option value="${p.name}">${p.name}</option>`).join('');
+ document.getElementById('comboChoices').innerHTML = Array.from({length:count},(_,i)=>
+  `<label class="burger-choice">Hambúrguer ${i+1}
+    <select class="combo-burger-select" required>
+      <option value="" selected disabled>Selecione um hambúrguer</option>
+      ${options}
+    </select>
+  </label>`
+ ).join('');
+ document.getElementById('comboModal').classList.add('open');
+}
+function closeComboPicker(){
+ document.getElementById('comboModal').classList.remove('open');
+ activeComboNumber = null;
+}
+function confirmCombo(){
+ const selects = [...document.querySelectorAll('.combo-burger-select')];
+ if(selects.some(s=>!s.value)){
+  alert('Escolha todos os hambúrgueres antes de adicionar o combo.');
+  return;
+ }
+ const counts = {};
+ selects.forEach(s=>counts[s.value]=(counts[s.value]||0)+1);
+ const detail = Object.entries(counts).map(([name,qty])=>`${qty}x ${name}`).join(', ');
+ const itemName = `Combo ${activeComboNumber} — ${detail}`;
+ const price = comboPrices[activeComboNumber];
+ const existing = cart.find(x=>x.name===itemName);
+ if(existing) existing.qty++;
+ else cart.push({name:itemName,price,qty:1});
+ updateCart();
+ closeComboPicker();
+ openCart();
+}
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function render(list=products){document.getElementById('products').innerHTML=list.map(p=>`<article class="card"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'"><div class="cardbody"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><button class="add" onclick="add('${p.name}')">+ ADICIONAR</button></div></article>`).join('')}
+function filterMenu(cat,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render(cat==='Todos'?products:products.filter(p=>p.cat===cat))}
+function add(name){let item=cart.find(x=>x.name===name);if(item)item.qty++;else cart.push({name,price:products.find(p=>p.name===name).price,qty:1});updateCart()}
+function change(name,delta){let item=cart.find(x=>x.name===name);if(item){item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.name!==name)}updateCart()}
+function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cartitem"><strong>${x.name}</strong><small>${money(x.price)} cada</small><div class="qty"><button onclick="change('${x.name}',-1)">−</button>${x.qty}<button onclick="change('${x.name}',1)">+</button><strong style="margin-left:auto">${money(x.price*x.qty)}</strong></div></div>`).join(''):'<p class="hint">Seu carrinho está vazio. Adicione um lanche para começar.</p>';document.getElementById('total').textContent='Total: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0)+10)}
+function openCart(){document.getElementById('drawer').classList.add('open')}function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function checkout(){if(!cart.length){alert('Adicione pelo menos um item ao carrinho.');return}const name=document.getElementById('customer').value.trim(),address=document.getElementById('address').value.trim();if(!name||!address){alert('Preencha seu nome e endereço de entrega.');return}const lines=cart.map(x=>`${x.qty}x ${x.name} — ${money(x.price*x.qty)}`).join('\n');const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);const delivery=10;const msg=`PEDIDO — 092 BURGERS\nNome: ${name}\nEndereço: ${address}\nPagamento: ${document.getElementById('payment').value}\n\n${lines}\n\nSubtotal: ${money(subtotal)}\nTaxa de entrega (Manaus): ${money(delivery)}\nTotal: ${money(subtotal+delivery)}`;alert('Seu pedido está montado! Para ativar o envio automático, falta cadastrar o WhatsApp oficial da 092 BURGERS. Copie os detalhes do pedido:\n\n'+msg)}
+render();updateCart();
+</script>
+</body></html>
