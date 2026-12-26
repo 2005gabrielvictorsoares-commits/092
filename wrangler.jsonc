@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "092",
@@ -14,5 +15,14 @@
       "database_name": "092-pedidos",
       "database_id": "cc464659-82fd-4c65-8a47-6ceb8486004d"
     }
-  ]
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "092-pedidos-teste",
+        "database_id": "34d86d80-c751-4011-8e22-6018479a3b27"
+      }
+    ]
+  }
 }
